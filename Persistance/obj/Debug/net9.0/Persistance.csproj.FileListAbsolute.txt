@@ -1,0 +1,14 @@
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\bin\Debug\net9.0\Persistance.deps.json
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\bin\Debug\net9.0\Persistance.runtimeconfig.json
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\bin\Debug\net9.0\Persistance.dll
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\bin\Debug\net9.0\Persistance.pdb
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.csproj.AssemblyReference.cache
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.AssemblyInfoInputs.cache
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.AssemblyInfo.cs
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.csproj.CoreCompileInputs.cache
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.dll
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\refint\Persistance.dll
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.pdb
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.genruntimeconfig.cache
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\ref\Persistance.dll
