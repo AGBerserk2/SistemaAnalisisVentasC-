@@ -12,8 +12,8 @@ using Persistence.Context;
 namespace Persistance.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250924054607_AddDataSourcePK")]
-    partial class AddDataSourcePK
+    [Migration("20250926163811_Restructuracion")]
+    partial class Restructuracion
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,27 +25,34 @@ namespace Persistance.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Customer", b =>
+            modelBuilder.Entity("Persistance.Entity.Category", b =>
                 {
-                    b.Property<int>("CustomerID")
+                    b.Property<int>("CategoryID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CustomerID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryID"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CategoryID");
+
+                    b.ToTable("Category");
+                });
+
+            modelBuilder.Entity("Persistence.Entities.Customers", b =>
+                {
+                    b.Property<int>("CustomerID")
+                        .HasColumnType("int");
 
                     b.Property<string>("City")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Country")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("DataSourceSourceID")
-                        .HasColumnType("int");
-
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FirstName")
@@ -57,17 +64,14 @@ namespace Persistance.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("SourceID")
+                    b.Property<int?>("dataSourceSourceID")
                         .HasColumnType("int");
 
                     b.HasKey("CustomerID");
 
-                    b.HasIndex("DataSourceSourceID");
-
-                    b.HasIndex("SourceID");
+                    b.HasIndex("dataSourceSourceID");
 
                     b.ToTable("Customers");
                 });
@@ -75,13 +79,9 @@ namespace Persistance.Migrations
             modelBuilder.Entity("Persistence.Entities.DataSource", b =>
                 {
                     b.Property<int>("SourceID")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SourceID"));
-
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FileName")
@@ -101,7 +101,7 @@ namespace Persistance.Migrations
                     b.ToTable("DataSources");
                 });
 
-            modelBuilder.Entity("Persistence.Entities.Order", b =>
+            modelBuilder.Entity("Persistence.Entities.Orders", b =>
                 {
                     b.Property<int>("OrderID")
                         .ValueGeneratedOnAdd()
@@ -112,8 +112,14 @@ namespace Persistance.Migrations
                     b.Property<int>("CustomerID")
                         .HasColumnType("int");
 
+                    b.Property<int?>("DataSourceSourceID")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<int?>("ProductID")
+                        .HasColumnType("int");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -123,11 +129,54 @@ namespace Persistance.Migrations
 
                     b.HasIndex("CustomerID");
 
+                    b.HasIndex("DataSourceSourceID");
+
+                    b.HasIndex("ProductID");
+
                     b.ToTable("Orders");
                 });
 
-            modelBuilder.Entity("Persistence.Entities.OrderDetail", b =>
+            modelBuilder.Entity("Persistence.Entities.Product", b =>
                 {
+                    b.Property<int>("ProductID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DataSourceSourceID")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProductID");
+
+                    b.HasIndex("CategoryID");
+
+                    b.HasIndex("DataSourceSourceID");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Persistence.Entities.order_details", b =>
+                {
+                    b.Property<int>("OrderDetailID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderDetailID"));
+
+                    b.Property<int?>("DataSourceSourceID")
+                        .HasColumnType("int");
+
                     b.Property<int>("OrderID")
                         .HasColumnType("int");
 
@@ -140,109 +189,95 @@ namespace Persistance.Migrations
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.HasKey("OrderID", "ProductID");
+                    b.HasKey("OrderDetailID");
+
+                    b.HasIndex("DataSourceSourceID");
+
+                    b.HasIndex("OrderID");
 
                     b.HasIndex("ProductID");
 
                     b.ToTable("OrderDetails");
                 });
 
-            modelBuilder.Entity("Product", b =>
+            modelBuilder.Entity("Persistence.Entities.Customers", b =>
                 {
-                    b.Property<int>("ProductID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductID"));
-
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("DataSourceSourceID")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("ProductName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int?>("SourceID")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Stock")
-                        .HasColumnType("int");
-
-                    b.HasKey("ProductID");
-
-                    b.HasIndex("DataSourceSourceID");
-
-                    b.HasIndex("SourceID");
-
-                    b.ToTable("Products");
-                });
-
-            modelBuilder.Entity("Customer", b =>
-                {
-                    b.HasOne("Persistence.Entities.DataSource", null)
+                    b.HasOne("Persistence.Entities.DataSource", "dataSource")
                         .WithMany("Customers")
-                        .HasForeignKey("DataSourceSourceID");
+                        .HasForeignKey("dataSourceSourceID");
 
-                    b.HasOne("Persistence.Entities.DataSource", "DataSource")
-                        .WithMany()
-                        .HasForeignKey("SourceID")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("DataSource");
+                    b.Navigation("dataSource");
                 });
 
-            modelBuilder.Entity("Persistence.Entities.Order", b =>
+            modelBuilder.Entity("Persistence.Entities.Orders", b =>
                 {
-                    b.HasOne("Customer", "Customer")
+                    b.HasOne("Persistence.Entities.Customers", "Customer")
                         .WithMany("Orders")
                         .HasForeignKey("CustomerID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Persistence.Entities.DataSource", "DataSource")
+                        .WithMany("Orders")
+                        .HasForeignKey("DataSourceSourceID");
+
+                    b.HasOne("Persistence.Entities.Product", null)
+                        .WithMany("Orders")
+                        .HasForeignKey("ProductID");
+
                     b.Navigation("Customer");
+
+                    b.Navigation("DataSource");
                 });
 
-            modelBuilder.Entity("Persistence.Entities.OrderDetail", b =>
+            modelBuilder.Entity("Persistence.Entities.Product", b =>
                 {
-                    b.HasOne("Persistence.Entities.Order", "Order")
+                    b.HasOne("Persistance.Entity.Category", "Category")
+                        .WithMany("Products")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Persistence.Entities.DataSource", "DataSource")
+                        .WithMany("Products")
+                        .HasForeignKey("DataSourceSourceID");
+
+                    b.Navigation("Category");
+
+                    b.Navigation("DataSource");
+                });
+
+            modelBuilder.Entity("Persistence.Entities.order_details", b =>
+                {
+                    b.HasOne("Persistence.Entities.DataSource", "DataSource")
                         .WithMany("OrderDetails")
+                        .HasForeignKey("DataSourceSourceID");
+
+                    b.HasOne("Persistence.Entities.Orders", "Order")
+                        .WithMany()
                         .HasForeignKey("OrderID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Product", "Product")
+                    b.HasOne("Persistence.Entities.Product", "Product")
                         .WithMany("OrderDetails")
                         .HasForeignKey("ProductID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("DataSource");
 
                     b.Navigation("Order");
 
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("Product", b =>
+            modelBuilder.Entity("Persistance.Entity.Category", b =>
                 {
-                    b.HasOne("Persistence.Entities.DataSource", null)
-                        .WithMany("Products")
-                        .HasForeignKey("DataSourceSourceID");
-
-                    b.HasOne("Persistence.Entities.DataSource", "DataSource")
-                        .WithMany()
-                        .HasForeignKey("SourceID")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("DataSource");
+                    b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("Customer", b =>
+            modelBuilder.Entity("Persistence.Entities.Customers", b =>
                 {
                     b.Navigation("Orders");
                 });
@@ -251,17 +286,18 @@ namespace Persistance.Migrations
                 {
                     b.Navigation("Customers");
 
+                    b.Navigation("OrderDetails");
+
+                    b.Navigation("Orders");
+
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("Persistence.Entities.Order", b =>
+            modelBuilder.Entity("Persistence.Entities.Product", b =>
                 {
                     b.Navigation("OrderDetails");
-                });
 
-            modelBuilder.Entity("Product", b =>
-                {
-                    b.Navigation("OrderDetails");
+                    b.Navigation("Orders");
                 });
 #pragma warning restore 612, 618
         }

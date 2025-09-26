@@ -7,6 +7,7 @@ C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persist
 C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.AssemblyInfoInputs.cache
 C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.AssemblyInfo.cs
 C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.csproj.CoreCompileInputs.cache
+C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.sourcelink.json
 C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.dll
 C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\refint\Persistance.dll
 C:\Users\Angel\OneDrive\Documents\BigData\Sistema de Análisis de Ventas\Persistance\obj\Debug\net9.0\Persistance.pdb
